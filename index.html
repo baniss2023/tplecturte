@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TP-lecture — gestion des fichiers et dossiers en PowerShell</title>
+  <link rel="stylesheet" href="style_terminal.css">
+  <link rel="stylesheet" href="style_print.css" media="print">
+</head>
+
+<body>
+<header class="site-header">
+  <div class="page">
+    <div class="header-row">
+      <div class="header-left">
+        <img class="author-pic" src="./img/anis.png" alt="Photo Anis Ghaieb"
+             onerror="this.onerror=null; this.src='./anis.png';" />
+        <div class="author-meta">
+          <div class="author-name">Anis Ghaieb</div>
+          <div class="author-email">baniss2002@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-course">Automatisation et scripts</div>
+        <div class="header-school">Collège Universel — Campus Montréal</div>
+      </div>
+    </div>
+
+    <div class="header-rule"></div>
+
+    <section class="team-card" id="team">
+      <div class="team-title">Équipe (à remplir)</div>
+
+      <div class="team-grid">
+        <div class="team-row">
+          <label for="m1">Nom et prénom</label>
+          <input id="m1" class="team-input" type="text" placeholder="Ex : Adam Aougar" autocomplete="name">
+        </div>
+
+        <div class="team-row">
+          <label for="m2">Nom et prénom</label>
+          <input id="m2" class="team-input" type="text" placeholder="Ex : Mouad Aoukach" autocomplete="name">
+        </div>
+
+        <div class="team-row">
+          <label for="m3">Nom et prénom</label>
+          <input id="m3" class="team-input" type="text" placeholder="Ex : Imane Barmaki" autocomplete="name">
+        </div>
+
+        <div class="team-row">
+          <label for="m4">Nom et prénom</label>
+          <input id="m4" class="team-input" type="text" placeholder="(optionnel)" autocomplete="name">
+        </div>
+      </div>
+
+      <div class="team-print" id="teamPrint" aria-hidden="true"></div>
+    </section>
+
+    <h1 class="header-title">Gestion des fichiers et dossiers</h1>
+    <p class="header-desc">
+      Ce TP-lecture vous demande de reprendre les commandes vues dans la leçon sur la <strong>gestion des fichiers et dossiers en PowerShell</strong>,
+      de les taper vous-même dans PowerShell, puis de fournir des <strong>captures d’écran</strong> comme preuves. Vous allez pratiquer la création,
+      la lecture, le renommage, la suppression, le déplacement, la copie, la recherche, le tri, la détection de doublons et la consultation
+      des permissions. Travaillez toujours dans des dossiers de test afin d’éviter de modifier ou de supprimer des fichiers importants par erreur.
+    </p>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="card" id="consignes">
+    <h2>Consignes générales</h2>
+    <ul class="list">
+      <li>Ouvrez PowerShell et réalisez les manipulations dans l’ordre.</li>
+      <li>Tapez vous-même toutes les commandes.</li>
+      <li>Adaptez les chemins si certains dossiers n’existent pas sur votre machine.</li>
+      <li>Quand une commande est risquée, travaillez uniquement dans un dossier de test.</li>
+      <li>Après chaque tâche, insérez la capture demandée dans l’espace prévu.</li>
+      <li>À la fin, exportez le travail en PDF.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="objectifs">
+    <h2>Objectifs</h2>
+    <ul class="list">
+      <li>Créer et gérer des dossiers en PowerShell.</li>
+      <li>Créer, lire, modifier et supprimer des fichiers.</li>
+      <li>Déplacer et copier des fichiers et dossiers.</li>
+      <li>Rechercher et trier des fichiers avec des filtres pertinents.</li>
+      <li>Détecter des fichiers en double à l’aide d’un hash.</li>
+      <li>Consulter certaines permissions avec les ACL.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="partie1">
+    <h2>Partie 1 — gestion de base des dossiers</h2>
+
+    <div class="step">
+      <h4>Créer un dossier principal</h4>
+      <p>Créez un dossier principal qui servira de zone de test.</p>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps1">Copier</button>
+        </div>
+        <pre class="shell" id="ps1"><span class="prompt">PS C:\></span> New-Item -Path "C:\" -Name "Logfiles" -ItemType Directory</pre>
+      </div>
+
+      <div class="proof callout" data-proof-id="p1-create-folder">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la commande exécutée et le dossier <code>Logfiles</code> visible.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Lister uniquement les dossiers</h4>
+      <p>Affichez uniquement les dossiers d’un emplacement.</p>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps2">Copier</button>
+        </div>
+        <pre class="shell" id="ps2"><span class="prompt">PS C:\></span> Get-ChildItem -Path "D:\anis" -Directory</pre>
+      </div>
+
+      <div class="proof callout" data-proof-id="p1-list-folders">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la liste des dossiers affichée avec <code>-Directory</code>.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Renommer un dossier</h4>
+      <p>Renommez un dossier existant sans le déplacer.</p>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps3">Copier</button>
+        </div>
+        <pre class="shell" id="ps3"><span class="prompt">PS C:\></span> Rename-Item -Path "D:\anis\MesImages" -NewName "PhotosVacances"</pre>
+      </div>
+
+      <div class="proof callout" data-proof-id="p1-rename-folder">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la preuve que le dossier a changé de nom.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Supprimer un dossier</h4>
+      <p>Testez la suppression simple d’un dossier.</p>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps4">Copier</button>
+        </div>
+        <pre class="shell" id="ps4"><span class="prompt">PS C:\></span> Remove-Item -Path "D:\anis\PDF"</pre>
+      </div>
+
+      <div class="proof callout" data-proof-id="p1-remove-folder">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le résultat ou le message obtenu lors de la suppression.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Supprimer un dossier avec tout son contenu</h4>
+      <div class="callout"><strong>Attention :</strong> utilisez cette commande seulement dans un dossier de test.</div>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps5">Copier</button>
+        </div>
+        <pre class="shell" id="ps5"><span class="prompt">PS C:\></span> Remove-Item -Path "D:\anis\Word" -Recurse -Force</pre>
+      </div>
+
+      <div class="proof callout" data-proof-id="p1-remove-folder-rec">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la preuve que le dossier et son contenu ont été supprimés.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="partie2">
+    <h2>Partie 2 — déplacement et copie des dossiers</h2>
+
+    <div class="step">
+      <h4>Déplacer un dossier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps6">Copier</button>
+        </div>
+        <pre class="shell" id="ps6"><span class="prompt">PS C:\></span> Move-Item -Path "C:\Source\MonDossier" -Destination "D:\Cible"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p2-move-folder">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le dossier absent de la source et visible dans la destination.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Copier un dossier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps7">Copier</button>
+        </div>
+        <pre class="shell" id="ps7"><span class="prompt">PS C:\></span> Copy-Item -Path "C:\Docs\Rapports" -Destination "C:\Backup\RapportsCopy"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p2-copy-folder">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le dossier copié à la destination.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Copier un dossier avec tout son contenu</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps8">Copier</button>
+        </div>
+        <pre class="shell" id="ps8"><span class="prompt">PS C:\></span> Copy-Item -Path "C:\Docs\Rapports" -Destination "C:\Backup\RapportsCopy" -Recurse</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p2-copy-folder-rec">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les sous-dossiers et fichiers copiés avec <code>-Recurse</code>.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="partie3">
+    <h2>Partie 3 — gestion des fichiers</h2>
+
+    <div class="step">
+      <h4>Créer un fichier vide</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps9">Copier</button>
+        </div>
+        <pre class="shell" id="ps9"><span class="prompt">PS C:\></span> New-Item -Path "C:\Logs" -Name "journal.txt" -ItemType File</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p3-new-file">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le fichier <code>journal.txt</code> créé.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Vérifier l’existence d’un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps10">Copier</button>
+        </div>
+        <pre class="shell" id="ps10"><span class="prompt">PS C:\></span> Test-Path "C:\Logs\journal.txt"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p3-test-path">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la valeur <code>True</code> ou <code>False</code> retournée.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Écrire dans un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps11">Copier</button>
+        </div>
+        <pre class="shell" id="ps11"><span class="prompt">PS C:\></span> Set-Content -Path "C:\Logs\journal.txt" -Value "Ligne 1`r`nLigne 2"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p3-set-content">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le fichier contenant les deux lignes écrites.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Lire le contenu d’un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps12">Copier</button>
+        </div>
+        <pre class="shell" id="ps12"><span class="prompt">PS C:\></span> Get-Content -Path "C:\Logs\journal.txt"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p3-get-content">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les lignes du fichier affichées dans la console.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Ajouter une ligne</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps13">Copier</button>
+        </div>
+        <pre class="shell" id="ps13"><span class="prompt">PS C:\></span> Add-Content -Path "C:\Logs\journal.txt" -Value "Nouvelle entrée le $(Get-Date)"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p3-add-content">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la nouvelle ligne ajoutée à la fin du fichier.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Exporter une sortie dans un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps14">Copier</button>
+        </div>
+        <pre class="shell" id="ps14"><span class="prompt">PS C:\></span> Get-Process | Out-File -FilePath "C:\Rapport\processus.txt"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p3-out-file">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le fichier <code>processus.txt</code> créé avec son contenu.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="partie4">
+    <h2>Partie 4 — recherche, renommage et suppression des fichiers</h2>
+
+    <div class="step">
+      <h4>Rechercher les fichiers .log</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps15">Copier</button>
+        </div>
+        <pre class="shell" id="ps15"><span class="prompt">PS C:\></span> Get-ChildItem -Path "C:\Logs" -Filter "*.log" -Recurse</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p4-search-log">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les fichiers <code>.log</code> trouvés.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Rechercher les fichiers contenant un mot dans leur nom</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps16">Copier</button>
+        </div>
+        <pre class="shell" id="ps16"><span class="prompt">PS C:\></span> Get-ChildItem -Path "C:\Docs" -File -Recurse |
+Where-Object { $_.Name -like "*rapport*" }</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p4-search-word">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les fichiers dont le nom contient <code>rapport</code>.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Renommer un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps17">Copier</button>
+        </div>
+        <pre class="shell" id="ps17"><span class="prompt">PS C:\></span> Rename-Item "C:\Donnees\ancien_nom.txt" -NewName "nouveau_nom.txt"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p4-rename-file">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la preuve du changement de nom du fichier.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Déplacer un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps18">Copier</button>
+        </div>
+        <pre class="shell" id="ps18"><span class="prompt">PS C:\></span> Move-Item "C:\Docs\rapport.docx" -Destination "C:\Archives\rapport.docx"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p4-move-file">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le fichier déplacé vers sa destination.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Copier un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps19">Copier</button>
+        </div>
+        <pre class="shell" id="ps19"><span class="prompt">PS C:\></span> Copy-Item "C:\fichier.txt" -Destination "D:\Copie.txt"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p4-copy-file">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le fichier source et sa copie.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Supprimer un fichier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps20">Copier</button>
+        </div>
+        <pre class="shell" id="ps20"><span class="prompt">PS C:\></span> Remove-Item "C:\Old\deleteme.tmp"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p4-delete-file">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la preuve que le fichier a disparu.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="partie5">
+    <h2>Partie 5 — filtrage et tri des fichiers</h2>
+
+    <div class="step">
+      <h4>Filtrer les fichiers de grande taille</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps21">Copier</button>
+        </div>
+        <pre class="shell" id="ps21"><span class="prompt">PS C:\></span> Get-ChildItem "C:\Videos" -File -Recurse | Where-Object { $_.Length -gt 100MB }</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p5-size-filter">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les fichiers dépassant 100 MB.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Filtrer les fichiers anciens</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps22">Copier</button>
+        </div>
+        <pre class="shell" id="ps22"><span class="prompt">PS C:\></span> $limite = (Get-Date).AddDays(-30)
+<span class="prompt">PS C:\></span> Get-ChildItem "C:\Logs" -File -Recurse | Where-Object { $_.LastWriteTime -lt $limite }</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p5-date-filter">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la valeur de <code>$limite</code> et les fichiers plus anciens que 30 jours.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Trier les fichiers par extension puis par taille</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps23">Copier</button>
+        </div>
+        <pre class="shell" id="ps23"><span class="prompt">PS C:\></span> Get-ChildItem C:\Musique -File | Sort-Object Extension, Length</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p5-sort">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le tri obtenu avec <code>Sort-Object</code>.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Afficher les 10 plus gros fichiers</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps24">Copier</button>
+        </div>
+        <pre class="shell" id="ps24"><span class="prompt">PS C:\></span> Get-ChildItem C:\Videos -File -Recurse |
+Sort-Object Length -Descending |
+Select-Object -First 10 FullName, Length</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p5-top10">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les 10 plus gros fichiers affichés avec leur taille.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="partie6">
+    <h2>Partie 6 — exemples pratiques avancés</h2>
+
+    <div class="step">
+      <h4>Calculer le hash des fichiers</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps25">Copier</button>
+        </div>
+        <pre class="shell" id="ps25"><span class="prompt">PS C:\></span> Get-ChildItem "D:\Photos" -File -Recurse | Get-FileHash</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p6-hash">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les colonnes affichées par <code>Get-FileHash</code>.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Repérer les doublons par hash</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps26">Copier</button>
+        </div>
+        <pre class="shell" id="ps26"><span class="prompt">PS C:\></span> Get-ChildItem "D:\Photos" -File -Recurse | Get-FileHash |
+Group-Object -Property Hash | Where-Object { $_.Count -gt 1 }</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p6-duplicates">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les groupes ayant plus d’un fichier.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Afficher les chemins des doublons</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps27">Copier</button>
+        </div>
+        <pre class="shell" id="ps27"><span class="prompt">PS C:\></span> $doublons = Get-ChildItem "D:\Photos" -File -Recurse | Get-FileHash |
+Group-Object -Property Hash | Where-Object { $_.Count -gt 1 }
+
+<span class="prompt">PS C:\></span> foreach($grp in $doublons) {
+    $files = $grp.Group | Select-Object -Property Path
+    Write-Host "Doublons trouvés (Hash $($grp.Name)) :"
+    $files | ForEach-Object { Write-Host " $($_.Path)" }
+}</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p6-duplicate-paths">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> un groupe de doublons avec les chemins affichés.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Exporter la liste des doublons</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps28">Copier</button>
+        </div>
+        <pre class="shell" id="ps28"><span class="prompt">PS C:\></span> ls "D:\Photos" -File -Recurse | Get-FileHash |
+Group-Object Hash | Where-Object {$_.Count -gt 1} |
+% { $_.Group } | Out-File -FilePath "D:\Photos\Duplicates.txt"</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p6-export-duplicates">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le fichier <code>Duplicates.txt</code> créé et son contenu.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Simuler la suppression des doublons</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps29">Copier</button>
+        </div>
+        <pre class="shell" id="ps29"><span class="prompt">PS C:\></span> Get-ChildItem "D:\Photos" -File -Recurse | Get-FileHash |
+Group-Object Hash | Where-Object { $_.Count -gt 1 } |
+ForEach-Object {
+    $_.Group | Select-Object -Skip 1 | Remove-Item -WhatIf
+}</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p6-whatif">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les suppressions simulées avec <code>-WhatIf</code>.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Organiser automatiquement les fichiers par extension</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Script (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps30">Copier</button>
+        </div>
+        <pre class="shell" id="ps30"><span class="prompt">PS C:\></span> # Chemin du dossier à organiser
+$TargetFolder = "C:\Users\Utilisateur\Downloads"
+
+<span class="prompt">PS C:\></span> # Se placer dans le dossier cible
+Set-Location -Path $TargetFolder
+
+<span class="prompt">PS C:\></span> # Récupérer tous les fichiers du dossier
+$files = Get-ChildItem -File
+
+<span class="prompt">PS C:\></span> foreach ($file in $files) {
+    $ext = $file.Extension.TrimStart('.').ToLower()
+    if ($ext -eq "") {
+        continue
+    }
+
+    $destFolder = Join-Path $TargetFolder $ext
+
+    if (!(Test-Path $destFolder)) {
+        New-Item -Path $destFolder -ItemType Directory | Out-Null
+    }
+
+    Move-Item -Path $file.FullName -Destination $destFolder
+}</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p6-auto-sort-before">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le dossier avant l’exécution du script.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+
+      <div class="proof callout" data-proof-id="p6-auto-sort-after">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> le dossier après exécution avec les sous-dossiers créés.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="partie7">
+    <h2>Partie 7 — permissions des fichiers et dossiers</h2>
+
+    <div class="step">
+      <h4>Consulter les permissions d’un dossier</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps31">Copier</button>
+        </div>
+        <pre class="shell" id="ps31"><span class="prompt">PS C:\></span> Get-Acl -Path "C:\Partage\Docs" | Format-List</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p7-get-acl">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les informations de sécurité retournées par <code>Get-Acl</code>.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Afficher les règles d’accès</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps32">Copier</button>
+        </div>
+        <pre class="shell" id="ps32"><span class="prompt">PS C:\></span> $acl = Get-Acl "C:\Partage\Docs"
+<span class="prompt">PS C:\></span> $acl.Access | ForEach-Object { $_ | Format-List IdentityReference, FileSystemRights, AccessControlType }</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p7-acl-rules">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> les utilisateurs ou groupes et leurs droits.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Copier les ACL d’un fichier vers un autre</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps33">Copier</button>
+        </div>
+        <pre class="shell" id="ps33"><span class="prompt">PS C:\></span> $aclDog = Get-Acl -Path "C:\Docs\Dog.txt"
+<span class="prompt">PS C:\></span> Set-Acl -Path "C:\Docs\Cat.txt" -AclObject $aclDog</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p7-copy-acl">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la preuve que les ACL ont été recopiées.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h4>Préparer une règle d’accès</h4>
+      <div class="codewrap">
+        <div class="codebar">
+          <span class="codelabel">Commande (PowerShell)</span>
+          <button class="copybtn" type="button" data-copy-target="ps34">Copier</button>
+        </div>
+        <pre class="shell" id="ps34"><span class="prompt">PS C:\></span> #$utilisateur = "DOMAIN\Paul"
+<span class="prompt">PS C:\></span> $droit = [System.Security.AccessControl.FileSystemRights]::Read
+<span class="prompt">PS C:\></span> $type = [System.Security.AccessControl.AccessControlType]::Allow
+<span class="prompt">PS C:\></span> $nouvelleRegle = New-Object System.Security.AccessControl.FileSystemAccessRule($utilisateur, $droit, $type)</pre>
+      </div>
+      <div class="proof callout" data-proof-id="p7-new-rule">
+        <div class="proof-head">
+          <div><strong>Capture obligatoire :</strong> la création de la règle d’accès dans la console.</div>
+          <div class="proof-actions">
+            <button class="btnCapture" type="button">Capture</button>
+            <button class="btnClear" type="button">Effacer</button>
+            <input class="proofFile" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div class="proof-body">
+          <div class="proofEmpty">Aucune capture insérée pour le moment.</div>
+          <img class="proofImg" alt="Capture de l’étudiant" style="display:none;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="questions">
+    <h2>Questions de réflexion</h2>
+
+    <div class="step">
+      <h4>Question 1</h4>
+      <p>Quelle différence avez-vous observée entre <code>Set-Content</code> et <code>Add-Content</code> ?</p>
+      <div class="fillbox" contenteditable="true" data-placeholder="Écrivez votre réponse ici..."></div>
+    </div>
+
+    <div class="step">
+      <h4>Question 2</h4>
+      <p>Pourquoi est-il conseillé d’utiliser <code>-WhatIf</code> avant certaines suppressions ?</p>
+      <div class="fillbox" contenteditable="true" data-placeholder="Écrivez votre réponse ici..."></div>
+    </div>
+
+    <div class="step">
+      <h4>Question 3</h4>
+      <p>Quel est l’avantage de détecter les doublons avec un hash au lieu de comparer seulement les noms ?</p>
+      <div class="fillbox" contenteditable="true" data-placeholder="Écrivez votre réponse ici..."></div>
+    </div>
+
+    <div class="step">
+      <h4>Question 4</h4>
+      <p>Pourquoi faut-il être prudent lors de la modification des permissions avec <code>Set-Acl</code> ?</p>
+      <div class="fillbox" contenteditable="true" data-placeholder="Écrivez votre réponse ici..."></div>
+    </div>
+  </section>
+
+  <section class="card" id="export">
+    <h2>Exporter en PDF</h2>
+    <ul class="list">
+      <li>Vérifiez que toutes les captures obligatoires sont bien visibles.</li>
+      <li>Cliquez sur <strong>Exporter en PDF</strong>.</li>
+      <li>Choisissez <strong>Enregistrer en PDF</strong>.</li>
+      <li>Déposez ensuite le fichier demandé sur la plateforme de remise.</li>
+    </ul>
+
+    <div class="exportbar render-export" aria-label="Export">
+      <button id="exportPdf" class="actionbtn" type="button">Exporter en PDF</button>
+    </div>
+
+    <div class="callout">
+      <strong>Important :</strong> si une capture n’apparaît pas dans la page, elle ne sera pas présente dans le PDF.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footgrid">
+    <div>© 2026 Tous droits réservés</div>
+    <div>Réalisé par l’auteur Anis Ghaieb</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

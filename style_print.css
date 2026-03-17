@@ -1,0 +1,158 @@
+/* ==========================================================
+   style_print.css (IMPRESSION / PDF)
+   ========================================================== */
+
+@page {
+  margin: 14mm;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: #fff !important;
+  color: #000 !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 11.5pt;
+  line-height: 1.45;
+}
+
+.exportbar, .copybtn, .btnCapture, .btnClear, .proof-actions {
+  display: none !important;
+}
+
+.page {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.card {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 0 8mm 0 !important;
+  page-break-inside: avoid;
+}
+
+.callout {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 4mm 0 !important;
+}
+
+h1, h2, h3, h4 {
+  color: #000 !important;
+  page-break-after: avoid;
+  margin: 0 0 3mm 0 !important;
+}
+
+h2 { font-size: 15pt !important; font-weight: 800 !important; }
+h4 { font-size: 12.5pt !important; font-weight: 800 !important; }
+
+.list { margin: 2mm 0 0 0 !important; }
+.list li { margin: 1.5mm 0 !important; }
+
+.codewrap {
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  margin: 3mm 0 4mm 0 !important;
+  page-break-inside: avoid;
+}
+
+.codebar {
+  padding: 2.5mm 3mm !important;
+  background: #f3f4f6 !important;
+  border-bottom: 1px solid #d1d5db !important;
+}
+
+.codebar::before,
+.codebar::after {
+  display: none !important;
+}
+
+.codelabel {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  font-size: 10.5pt !important;
+  padding-left: 0 !important;
+}
+
+pre.shell {
+  margin: 0 !important;
+  padding: 3mm 3mm !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace !important;
+  font-size: 10.5pt !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  color: #000 !important;
+}
+
+.prompt { color: #000 !important; font-weight: 700 !important; }
+
+.proof {
+  border: none !important;
+  background: transparent !important;
+  margin: 4mm 0 !important;
+  padding: 0 !important;
+  page-break-inside: avoid;
+}
+
+.proof-head { margin: 0 0 2mm 0 !important; }
+
+.proof-body {
+  border: 1px dashed #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 3mm !important;
+  background: #fff !important;
+}
+
+.proofEmpty { display: none !important; }
+
+.proofImg {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+}
+
+.fillbox{
+  border: 1px solid #d1d5db !important;
+  min-height: 28mm !important;
+  padding: 3mm !important;
+  background: #fff !important;
+}
+
+footer, .footgrid {
+  border: none !important;
+  color: #000 !important;
+  padding: 0 !important;
+  margin-top: 6mm !important;
+}
+
+.team-card{
+  border: 1px solid #d1d5db !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin: 0 0 8mm 0 !important;
+}
+
+.team-grid{ display:none !important; }
+.team-title{ display:none !important; }
+.team-print{ display:block !important; }
+
+.team-print-title{
+  font-size: 12.5pt !important;
+  font-weight: 900 !important;
+  margin: 0 0 2mm 0 !important;
+}
+
+.team-print-list{
+  margin: 0 !important;
+  padding-left: 18px !important;
+}
+.team-print-empty{
+  color: #374151 !important;
+}
